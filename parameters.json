@@ -130,6 +130,9 @@
         "clusterTags": {
             "value": {}
         },
+        "workspaceName": {
+            "value": "law-sln-virtualconcierge-ai-cus"
+        },
         "tagsForAllResources": {
             "value": {}
         }

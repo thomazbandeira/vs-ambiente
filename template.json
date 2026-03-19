@@ -2676,6 +2676,166 @@
                 "adoptionPolicy": "Always",
                 "deletePolicy": "Keep"
             }
+        },
+        {
+            "type": "Microsoft.Resources/deployments",
+            "apiVersion": "2019-05-01",
+            "name": "CreateLogAnalyticsWorkspace-ContainerInsights",
+            "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
+            "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+            "dependsOn": [
+                "[concat('Microsoft.ContainerService/managedClusters/', parameters('resourceName'))]"
+            ],
+            "properties": {
+                "mode": "Incremental",
+                "template": {
+                    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                    "contentVersion": "1.0.0.0",
+                    "resources": [
+                        {
+                            "type": "Microsoft.OperationalInsights/workspaces",
+                            "apiVersion": "2022-10-01",
+                            "name": "[parameters('workspaceName')]",
+                            "location": "[parameters('location')]",
+                            "properties": {
+                                "sku": {
+                                    "name": "PerGB2018"
+                                },
+                                "retentionInDays": 30
+                            },
+                            "tags": "[parameters('tagsForAllResources')]"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "Microsoft.Resources/deployments",
+            "apiVersion": "2019-05-01",
+            "name": "CreateContainerInsightsDCR-Logs",
+            "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
+            "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+            "dependsOn": [
+                "Microsoft.Resources/deployments/CreateLogAnalyticsWorkspace-ContainerInsights"
+            ],
+            "properties": {
+                "mode": "Incremental",
+                "template": {
+                    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                    "contentVersion": "1.0.0.0",
+                    "resources": [
+                        {
+                            "type": "Microsoft.Insights/dataCollectionRules",
+                            "apiVersion": "2022-06-01",
+                            "name": "MSCI-centralus-aks-sln-virtualconcierge-ai-cluster-centralus",
+                            "location": "centralus",
+                            "kind": "Linux",
+                            "properties": {
+                                "dataSources": {
+                                    "extensions": [
+                                        {
+                                            "name": "ContainerInsightsExtension",
+                                            "streams": [
+                                                "Microsoft-ContainerInsights-Group-Default"
+                                            ],
+                                            "extensionName": "ContainerInsights",
+                                            "extensionSettings": {
+                                                "dataCollectionSettings": {
+                                                    "interval": "1m",
+                                                    "namespaceFilteringMode": "Off",
+                                                    "enableContainerLogV2": true
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                "destinations": {
+                                    "logAnalytics": [
+                                        {
+                                            "workspaceResourceId": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'))]",
+                                            "name": "LogAnalyticsWorkspaceDestination"
+                                        }
+                                    ]
+                                },
+                                "dataFlows": [
+                                    {
+                                        "streams": [
+                                            "Microsoft-ContainerInsights-Group-Default"
+                                        ],
+                                        "destinations": [
+                                            "LogAnalyticsWorkspaceDestination"
+                                        ]
+                                    }
+                                ]
+                            },
+                            "tags": "[parameters('tagsForAllResources')]"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "Microsoft.Resources/deployments",
+            "apiVersion": "2019-05-01",
+            "name": "CreateContainerInsightsDCRA-Logs",
+            "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
+            "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+            "dependsOn": [
+                "Microsoft.Resources/deployments/CreateContainerInsightsDCR-Logs"
+            ],
+            "properties": {
+                "mode": "Incremental",
+                "template": {
+                    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                    "contentVersion": "1.0.0.0",
+                    "resources": [
+                        {
+                            "type": "Microsoft.Insights/dataCollectionRuleAssociations",
+                            "apiVersion": "2022-06-01",
+                            "name": "ContainerInsightsExtension",
+                            "properties": {
+                                "description": "Associação da regra de coleta de dados para Container Insights. A exclusão interromperá a coleta de logs dos containers para este Cluster AKS.",
+                                "dataCollectionRuleId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.Insights/dataCollectionRules/MSCI-centralus-aks-sln-virtualconcierge-ai-cluster-centralus"
+                            },
+                            "id": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.containerservice/managedclusters/aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.Insights/dataCollectionRuleAssociations/ContainerInsightsExtension",
+                            "scope": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.containerservice/managedclusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "Microsoft.Resources/deployments",
+            "apiVersion": "2019-05-01",
+            "name": "AddLogAnalyticsReaderToGrafana",
+            "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
+            "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+            "dependsOn": [
+                "Microsoft.Resources/deployments/CreateLogAnalyticsWorkspace-ContainerInsights",
+                "Microsoft.Resources/deployments/CreateGrafanaWorkspace-20260316174520-87"
+            ],
+            "properties": {
+                "mode": "Incremental",
+                "template": {
+                    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                    "contentVersion": "1.0.0.0",
+                    "parameters": {},
+                    "variables": {},
+                    "resources": [
+                        {
+                            "type": "Microsoft.Authorization/roleAssignments",
+                            "apiVersion": "2022-04-01",
+                            "name": "a3f2e1d4-9b7c-4e5f-8a6d-2b1c3d4e5f6a",
+                            "properties": {
+                                "roleDefinitionId": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'), '/providers/Microsoft.Authorization/roleDefinitions/73c42c96-874c-492b-b04d-ab87d138a893')]",
+                                "principalId": "[reference('CreateGrafanaWorkspace-20260316174520-87').outputs.msiPrincipalId.value]",
+                                "principalType": "ServicePrincipal"
+                            },
+                            "scope": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'))]"
+                        }
+                    ]
+                }
+            }
         }
     ],
     "outputs": {
