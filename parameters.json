@@ -1,140 +1,158 @@
 {
-    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
-    "contentVersion": "1.0.0.0",
-    "parameters": {
-        "apiVersion": {
-            "value": "2025-05-01"
-        },
-        "resourceName": {
-            "value": "aks-sln-vc-ai-cluster-centus"
-        },
-        "location": {
-            "value": "centralus"
-        },
-        "dnsPrefix": {
-            "value": "aks-sln-vc-ai-cluster-centus-dns"
-        },
-        "kubernetesVersion": {
-            "value": "1.34.2"
-        },
-        "networkPlugin": {
-            "value": "azure"
-        },
-        "enableRBAC": {
-            "value": true
-        },
-        "nodeResourceGroup": {
-            "value": "infra-rec-aks-sln-vc-ai-cluster-centus"
-        },
-        "clusterSku": {
-            "value": {
-                "name": "Base",
-                "tier": "Free"
-            }
-        },
-        "upgradeChannel": {
-            "value": "patch"
-        },
-        "clusterIdentity": {
-            "value": {
-                "type": "SystemAssigned"
-            }
-        },
-        "adminGroupObjectIDs": {
-            "value": []
-        },
-        "disableLocalAccounts": {
-            "value": false
-        },
-        "azureRbac": {
-            "value": false
-        },
-        "enableOmsAgent": {
-            "value": true
-        },
-        "isAvailabilityZoneEnabled": {
-            "value": true
-        },
-        "supportPlan": {
-            "value": "KubernetesOfficial"
-        },
-        "nodeOSUpgradeChannel": {
-            "value": "NodeImage"
-        },
-        "isPrivateClusterSupported": {
-            "value": true
-        },
-        "enablePrivateCluster": {
-            "value": false
-        },
-        "networkPluginMode": {
-            "value": "overlay"
-        },
-        "networkDataplane": {
-            "value": "azure"
-        },
-        "isAzurePolicySupported": {
-            "value": true
-        },
-        "enableAzurePolicy": {
-            "value": true
-        },
-        "nodeAutoProvisioningMode": {
-            "value": "Manual"
-        },
-        "isSecretStoreCSIDDriverSupported": {
-            "value": true
-        },
-        "enableSecretStoreCSIDriver": {
-            "value": true
-        },
-        "serviceMeshMode": {
-            "value": "Istio"
-        },
-        "istioInternalIngressGateway": {
-            "value": true
-        },
-        "istioExternalIngressGateway": {
-            "value": true
-        },
-        "vmssNodePool": {
-            "value": true
-        },
-        "enableContainerNetworkObservability": {
-            "value": true
-        },
-        "enableContainerNetworkSecurity": {
-            "value": false
-        },
-        "acrName": {
-            "value": "acrvirtualconciergeaicentralus"
-        },
-        "acrResourceGroup": {
-            "value": "rg-aks-sln-vc-ai-cluster-centus"
-        },
-        "isImageCleanerEnabled": {
-            "value": true
-        },
-        "imageCleanerIntervalHours": {
-            "value": 168
-        },
-        "enableOIDC": {
-            "value": true
-        },
-        "issuerURL": {
-            "value": "https://centralus.oic.prod-aks.azure.com/127152c1-269e-478d-a25a-e5d3a783b386/4fcfa1d3-89ac-4c94-9e5b-f09a5754400e/"
-        },
-        "enableWorkloadIdentity": {
-            "value": true
-        },
-        "clusterTags": {
-            "value": {}
-        },
-        "workspaceName": {
-            "value": "law-sln-vc-ai-cus"
-        },
-        "tagsForAllResources": {
-            "value": {}
-        }
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "apiVersion": {
+      "value": "2025-05-01"
+    },
+    "resourceName": {
+      "value": "aks-sln-vc-ai-cluster-centus"
+    },
+    "location": {
+      "value": "centralus"
+    },
+    "dnsPrefix": {
+      "value": "aks-sln-vc-ai-cluster-centus-dns"
+    },
+    "kubernetesVersion": {
+      "value": "1.34.2"
+    },
+    "networkPlugin": {
+      "value": "azure"
+    },
+    "enableRBAC": {
+      "value": true
+    },
+    "nodeResourceGroup": {
+      "value": "infra-rec-aks-sln-vc-ai-cluster-centus"
+    },
+    "clusterSku": {
+      "value": {
+        "name": "Base",
+        "tier": "Free"
+      }
+    },
+    "upgradeChannel": {
+      "value": "patch"
+    },
+    "clusterIdentity": {
+      "value": {
+        "type": "SystemAssigned"
+      }
+    },
+    "adminGroupObjectIDs": {
+      "value": []
+    },
+    "disableLocalAccounts": {
+      "value": false
+    },
+    "azureRbac": {
+      "value": false
+    },
+    "enableOmsAgent": {
+      "value": true
+    },
+    "isAvailabilityZoneEnabled": {
+      "value": true
+    },
+    "supportPlan": {
+      "value": "KubernetesOfficial"
+    },
+    "nodeOSUpgradeChannel": {
+      "value": "NodeImage"
+    },
+    "isPrivateClusterSupported": {
+      "value": true
+    },
+    "enablePrivateCluster": {
+      "value": false
+    },
+    "networkPluginMode": {
+      "value": "overlay"
+    },
+    "networkDataplane": {
+      "value": "azure"
+    },
+    "isAzurePolicySupported": {
+      "value": true
+    },
+    "enableAzurePolicy": {
+      "value": true
+    },
+    "nodeAutoProvisioningMode": {
+      "value": "Manual"
+    },
+    "isSecretStoreCSIDDriverSupported": {
+      "value": true
+    },
+    "enableSecretStoreCSIDriver": {
+      "value": true
+    },
+    "serviceMeshMode": {
+      "value": "Istio"
+    },
+    "istioInternalIngressGateway": {
+      "value": false
+    },
+    "istioExternalIngressGateway": {
+      "value": false
+    },
+    "vmssNodePool": {
+      "value": true
+    },
+    "enableContainerNetworkObservability": {
+      "value": true
+    },
+    "enableContainerNetworkSecurity": {
+      "value": false
+    },
+    "acrName": {
+      "value": "acrvirtualconciergeaicentralus"
+    },
+    "acrResourceGroup": {
+      "value": "rg-aks-sln-vc-ai-cluster-centus"
+    },
+    "isImageCleanerEnabled": {
+      "value": true
+    },
+    "imageCleanerIntervalHours": {
+      "value": 168
+    },
+    "enableOIDC": {
+      "value": true
+    },
+    "issuerURL": {
+      "value": "https://centralus.oic.prod-aks.azure.com/127152c1-269e-478d-a25a-e5d3a783b386/4fcfa1d3-89ac-4c94-9e5b-f09a5754400e/"
+    },
+    "enableWorkloadIdentity": {
+      "value": true
+    },
+    "clusterTags": {
+      "value": {}
+    },
+    "workspaceName": {
+      "value": "law-sln-vc-ai-cus"
+    },
+    "tagsForAllResources": {
+      "value": {}
+    },
+    "aksOutboundPublicIPName": {
+      "value": "pip-aks-sln-vc-ai-outbound"
+    },
+    "aksOutboundDnsLabel": {
+      "value": "aks-sln-vc-ai-egress-cus"
+    },
+    "istioExternalPublicIPName": {
+      "value": "pip-aks-sln-vc-ai-gateway"
+    },
+    "istioExternalDnsLabel": {
+      "value": "aks-sln-vc-ai-gateway-cus"
+    },
+    "gatewayNamespace": {
+      "value": "gateway-system"
+    },
+    "gatewayName": {
+      "value": "aks-main-gateway"
     }
+  }
 }
