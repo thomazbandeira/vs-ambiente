@@ -24,7 +24,10 @@
     { "step": "update-template-json-v10",          "status": "completed",  "details": "template.json forceUpdateTag=2026-03-19-v10-prepopulated-options (26534 chars). JSON VALID." },
     { "step": "reorder-graph-first",                "status": "completed",  "details": "timeseries y=0, stat cards y=8. Grafana version=15. template.json forceUpdateTag=2026-03-19-v10-reordered-graph-first." },
     { "step": "deploy-dashboard-v10-2",             "status": "completed",  "details": "Swapped table(id=12) to y=12, live-stream(id=8) to y=36, breakdown panels to y=28. Renamed dashboard to 'Kubernetes Pod Logs Details (like DataDog)'. Grafana version=16." },
-    { "step": "update-template-json-v10-2",         "status": "completed",  "details": "template.json forceUpdateTag=2026-03-19-v10-2-table-first (23586 chars scriptContent). JSON VALID." }
+    { "step": "update-template-json-v10-2",         "status": "completed",  "details": "template.json forceUpdateTag=2026-03-19-v10-2-table-first (23586 chars scriptContent). JSON VALID." },
+    { "step": "add-static-public-ips",                "status": "completed",  "details": "Added 2x Microsoft.Network/publicIPAddresses (Standard/Static): pip-aks-sln-vc-ai-outbound (egress, loadBalancerProfile.outboundIPs) and pip-aks-sln-vc-ai-gateway (Gateway API ingress). Network Contributor role assigned to AKS identity on both IPs. AssignNetworkContributorToAKSForPublicIPs deployment added." },
+    { "step": "switch-to-gateway-api",                "status": "completed",  "details": "Replaced Istio ingress/egress gateways with Kubernetes Gateway API v1. Disabled istioInternalIngressGateway + istioExternalIngressGateway. Added ProvisionKubernetesGatewayAPI deploymentScript (AzureCLI): installs CRDs v1.2.0, creates GatewayClass 'istio', creates Gateway 'aks-main-gateway' in 'gateway-system' namespace with static IP annotation." },
+    { "step": "fix-grafana-nodata-timefilter",        "status": "completed",  "details": "ROOT CAUSE: all 12 panel KQL queries used hardcoded ago(3h)/ago(1h) — last log was 3h8min ago, outside window. FIX: replaced with $__timeFilter() in all panels. Stat card titles updated (removed hardcoded time suffix). Grafana version=17. template.json forceUpdateTag=2026-03-19-v11-timefilter. USER CONFIRMED WORKING." }
   ],
-  "last_updated": "2026-03-19T08:00:00Z"
+  "last_updated": "2026-03-19T09:00:00Z"
 }

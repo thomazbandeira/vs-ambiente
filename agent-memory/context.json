@@ -15,7 +15,7 @@
   "oidc_issuer_url": "https://centralus.oic.prod-aks.azure.com/127152c1-269e-478d-a25a-e5d3a783b386/4fcfa1d3-89ac-4c94-9e5b-f09a5754400e/",
   "grafana_endpoint": "https://grafana-vc-ai-cus-a5fqbqahaxbvfef2.cus.grafana.azure.com",
   "grafana_dashboard_uid": "aks-k8s-pod-logs-v1",
-  "grafana_dashboard_version": 16,
+  "grafana_dashboard_version": 17,
   "grafana_dashboard_title": "Kubernetes Pod Logs Details (like DataDog)",
   "grafana_dashboard_url": "https://grafana-vc-ai-cus-a5fqbqahaxbvfef2.cus.grafana.azure.com/d/aks-k8s-pod-logs-v1/kubernetes-pod-logs-details-like-datadog",
   "variable_fix_v10": "ROOT CAUSE (Grafana 11.6.9): azure-monitor-oob does NOT auto-populate variable options on load. FIX: pre-populate options array at deploy time with real LAW values. ARM script uses Query-LAW + Make-Options PS functions to inject current values dynamically.",
@@ -25,8 +25,33 @@
     "container": ["discovery", "istio-proxy"],
     "loglevel": ["error", "info", "unknown", "warning"]
   },
-  "forceUpdateTag": "2026-03-19-v10-2-table-first",
+  "forceUpdateTag": "2026-03-19-v11-timefilter",
+  "static_ips": {
+    "outbound": {
+      "resource_name": "pip-aks-sln-vc-ai-outbound",
+      "dns_label": "aks-sln-vc-ai-egress-cus",
+      "fqdn": "aks-sln-vc-ai-egress-cus.centralus.cloudapp.azure.com",
+      "purpose": "AKS outbound/egress via loadBalancerProfile.outboundIPs"
+    },
+    "gateway": {
+      "resource_name": "pip-aks-sln-vc-ai-gateway",
+      "dns_label": "aks-sln-vc-ai-gateway-cus",
+      "fqdn": "aks-sln-vc-ai-gateway-cus.centralus.cloudapp.azure.com",
+      "purpose": "Kubernetes Gateway API (Istio GatewayClass) public ingress"
+    }
+  },
+  "gateway_api": {
+    "gateway_class": "istio",
+    "controller": "istio.io/gateway-controller",
+    "gateway_name": "aks-main-gateway",
+    "gateway_namespace": "gateway-system",
+    "crds_version": "v1.2.0",
+    "listeners": ["HTTP:80", "HTTPS:443 Passthrough"],
+    "httproute_parent_ref": "name=aks-main-gateway, namespace=gateway-system",
+    "istio_ingress_gateways_disabled": true
+  },
+  "variable_fix_v11": "ROOT CAUSE: all KQL queries used hardcoded ago(3h)/ago(1h) ignoring the Grafana time picker. FIX: replaced with $__timeFilter() macro in all 12 panels. Last log was 3h8min ago — just outside the 3h window.",
   "provisioner_mi_principal_id": "2d6231a5-a5be-47ee-a24c-02e6addd5f96",
   "created_at": "2026-03-19T00:00:00Z",
-  "last_updated": "2026-03-19T08:00:00Z"
+  "last_updated": "2026-03-19T09:00:00Z"
 }
