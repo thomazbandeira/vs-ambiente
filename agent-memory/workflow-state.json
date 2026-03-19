@@ -21,7 +21,10 @@
     { "step": "deploy-dashboard-v9",               "status": "completed",  "details": "v9 ROOT CAUSE FIX: azure-monitor-oob uses /resources/loganalytics/v1/workspaces/{GUID}/query for variables. Changed var_q to workspace:GUID. ARM script gets GUID via management API. Verified: namespace=['aks-istio-ingress','aks-istio-system'] pod=[6 pods] container=['discovery','istio-proxy'] loglevel=['error','info','unknown','warning']" },
     { "step": "update-template-json-v9",           "status": "completed",  "details": "template.json forceUpdateTag=2026-03-19-v9-var-guid-fix. JSON VALID." },
     { "step": "deploy-dashboard-v10",              "status": "completed",  "details": "v10 ROOT CAUSE: Grafana 11.6.9 azure-monitor-oob does NOT populate variable options from query. FIX: pre-populate options array at deploy time. namespace=2, pod=6, container=2, loglevel=4. ARM script uses Query-LAW+Make-Options PS functions." },
-    { "step": "update-template-json-v10",          "status": "completed",  "details": "template.json forceUpdateTag=2026-03-19-v10-prepopulated-options (26534 chars). JSON VALID." }
+    { "step": "update-template-json-v10",          "status": "completed",  "details": "template.json forceUpdateTag=2026-03-19-v10-prepopulated-options (26534 chars). JSON VALID." },
+    { "step": "reorder-graph-first",                "status": "completed",  "details": "timeseries y=0, stat cards y=8. Grafana version=15. template.json forceUpdateTag=2026-03-19-v10-reordered-graph-first." },
+    { "step": "deploy-dashboard-v10-2",             "status": "completed",  "details": "Swapped table(id=12) to y=12, live-stream(id=8) to y=36, breakdown panels to y=28. Renamed dashboard to 'Kubernetes Pod Logs Details (like DataDog)'. Grafana version=16." },
+    { "step": "update-template-json-v10-2",         "status": "completed",  "details": "template.json forceUpdateTag=2026-03-19-v10-2-table-first (23586 chars scriptContent). JSON VALID." }
   ],
-  "last_updated": "2026-03-19T07:00:00Z"
+  "last_updated": "2026-03-19T08:00:00Z"
 }
