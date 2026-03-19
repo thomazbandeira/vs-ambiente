@@ -1,4 +1,4 @@
-{
+﻿{
   "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
   "variables": {
@@ -736,7 +736,7 @@
       "type": "Microsoft.Resources/deployments",
       "apiVersion": "2019-05-01",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "properties": {
         "mode": "Incremental",
         "template": {
@@ -762,7 +762,7 @@
     },
     {
       "type": "Microsoft.ContainerService/managedClusters/maintenanceConfigurations",
-      "name": "aks-sln-virtualconcierge-ai-cluster-centralus/aksManagedAutoUpgradeSchedule",
+      "name": "aks-sln-vc-ai-cluster-centus/aksManagedAutoUpgradeSchedule",
       "apiVersion": "2025-05-01",
       "dependsOn": [
         "[concat('Microsoft.ContainerService/managedClusters/', parameters('resourceName'))]"
@@ -787,7 +787,7 @@
     },
     {
       "type": "Microsoft.ContainerService/managedClusters/maintenanceConfigurations",
-      "name": "aks-sln-virtualconcierge-ai-cluster-centralus/aksManagedNodeOSUpgradeSchedule",
+      "name": "aks-sln-vc-ai-cluster-centus/aksManagedNodeOSUpgradeSchedule",
       "apiVersion": "2025-05-01",
       "dependsOn": [
         "[concat('Microsoft.ContainerService/managedClusters/', parameters('resourceName'))]"
@@ -829,7 +829,7 @@
         },
         "agentPoolProfiles": [
           {
-            "name": "agntpoolvirtualconcierge",
+            "name": "agntpoolvc",
             "osDiskSizeGB": "[parameters('osDiskSizeGB')]",
             "count": 1,
             "enableAutoScaling": true,
@@ -926,7 +926,7 @@
           "contentVersion": "1.0.0.0",
           "resources": [
             {
-              "name": "MSProm-centralus-aks-sln-virtualconcierge-ai-cluster-cen",
+              "name": "MSProm-centus-aks-sln-vc-ai-cluster-cen",
               "type": "Microsoft.Insights/dataCollectionEndpoints",
               "location": "centralus",
               "kind": "Linux",
@@ -938,7 +938,7 @@
         }
       },
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "[concat('Microsoft.ContainerService/managedClusters/', parameters('resourceName'))]"
       ]
@@ -956,11 +956,11 @@
             {
               "type": "Microsoft.Insights/dataCollectionRules",
               "location": "centralus",
-              "name": "MSProm-centralus-aks-sln-virtualconcierge-ai-cluster-centralus",
+              "name": "MSProm-centus-aks-sln-vc-ai-cluster-centus",
               "apiVersion": "2022-06-01",
               "kind": "Linux",
               "properties": {
-                "dataCollectionEndpointId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.Insights/dataCollectionEndpoints/MSProm-centralus-aks-sln-virtualconcierge-ai-cluster-cen",
+                "dataCollectionEndpointId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.Insights/dataCollectionEndpoints/MSProm-centus-aks-sln-vc-ai-cluster-cen",
                 "dataSources": {
                   "prometheusForwarder": [
                     {
@@ -975,7 +975,7 @@
                 "destinations": {
                   "monitoringAccounts": [
                     {
-                      "accountResourceId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus",
+                      "accountResourceId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.monitor/accounts/amn-sln-vc-ai-cus",
                       "name": "MonitoringAccount1"
                     }
                   ]
@@ -1001,7 +1001,7 @@
         "Microsoft.Resources/deployments/CreateAzureMonitorWorkspace-20260316174520-65"
       ],
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus"
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus"
     },
     {
       "type": "Microsoft.Resources/deployments",
@@ -1022,23 +1022,23 @@
               "apiVersion": "2022-06-01",
               "properties": {
                 "description": "Associação de regra de coleta de dados. A exclusão dessa associação interromperá a coleta de dados de métricas do prometheus para este Cluster do AKS.",
-                "dataCollectionRuleId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.Insights/dataCollectionRules/MSProm-centralus-aks-sln-virtualconcierge-ai-cluster-centralus"
+                "dataCollectionRuleId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.Insights/dataCollectionRules/MSProm-centus-aks-sln-vc-ai-cluster-centus"
               },
-              "id": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.containerservice/managedclusters/aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.Insights/dataCollectionRuleAssociations/ContainerInsightsMetricsExtension",
-              "scope": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.containerservice/managedclusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+              "id": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.containerservice/managedclusters/aks-sln-vc-ai-cluster-centus/providers/Microsoft.Insights/dataCollectionRuleAssociations/ContainerInsightsMetricsExtension",
+              "scope": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.containerservice/managedclusters/aks-sln-vc-ai-cluster-centus"
             }
           ]
         }
       },
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus"
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus"
     },
     {
       "type": "Microsoft.Resources/deployments",
       "apiVersion": "2019-05-01",
       "name": "CreatePromRecordingRules-20260316174520-4",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "properties": {
         "mode": "Incremental",
         "template": {
@@ -1047,17 +1047,17 @@
           "resources": [
             {
               "location": "centralus",
-              "name": "NodeRecordingRulesRuleGroup-aks-sln-virtualconcierge-ai-cluster-centralus",
+              "name": "NodeRecordingRulesRuleGroup-aks-sln-vc-ai-cluster-centus",
               "type": "Microsoft.AlertsManagement/prometheusRuleGroups",
               "properties": {
                 "description": "Node Recording Rules RuleGroup",
                 "enabled": true,
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus",
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.monitor/accounts/amn-sln-vc-ai-cus",
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus"
                 ],
                 "interval": "PT1M",
-                "clusterName": "aks-sln-virtualconcierge-ai-cluster-centralus",
+                "clusterName": "aks-sln-vc-ai-cluster-centus",
                 "rules": [
                   {
                     "record": "instance:node_num_cpu:sum",
@@ -1110,17 +1110,17 @@
             },
             {
               "location": "centralus",
-              "name": "KubernetesRecordingRulesRuleGroup-aks-sln-virtualconcierge-ai-cluster-centra",
+              "name": "KubernetesRecordingRulesRuleGroup-aks-sln-vc-ai-cluster-centra",
               "type": "Microsoft.AlertsManagement/prometheusRuleGroups",
               "properties": {
                 "description": "Kubernetes Recording Rules RuleGroup",
                 "enabled": true,
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus",
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.monitor/accounts/amn-sln-vc-ai-cus",
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus"
                 ],
                 "interval": "PT1M",
-                "clusterName": "aks-sln-virtualconcierge-ai-cluster-centralus",
+                "clusterName": "aks-sln-vc-ai-cluster-centus",
                 "rules": [
                   {
                     "record": "node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate",
@@ -1217,17 +1217,17 @@
             },
             {
               "location": "centralus",
-              "name": "UXRecordingRulesRuleGroup - aks-sln-virtualconcierge-ai-cluster-centralus",
+              "name": "UXRecordingRulesRuleGroup - aks-sln-vc-ai-cluster-centus",
               "type": "Microsoft.AlertsManagement/prometheusRuleGroups",
               "properties": {
                 "description": "UX Recording Rules for Linux",
                 "enabled": true,
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus",
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.monitor/accounts/amn-sln-vc-ai-cus",
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus"
                 ],
                 "interval": "PT1M",
-                "clusterName": "aks-sln-virtualconcierge-ai-cluster-centralus",
+                "clusterName": "aks-sln-vc-ai-cluster-centus",
                 "rules": [
                   {
                     "record": "ux:pod_cpu_usage:sum_irate",
@@ -1308,17 +1308,17 @@
             },
             {
               "location": "centralus",
-              "name": "NodeRecordingRulesRuleGroup-Win-aks-sln-virtualconcierge-ai-cluster-centralu",
+              "name": "NodeRecordingRulesRuleGroup-Win-aks-sln-vc-ai-cluster-centralu",
               "type": "Microsoft.AlertsManagement/prometheusRuleGroups",
               "properties": {
                 "description": "Node Recording Rules RuleGroup for Windows",
                 "enabled": false,
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus",
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.monitor/accounts/amn-sln-vc-ai-cus",
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus"
                 ],
                 "interval": "PT1M",
-                "clusterName": "aks-sln-virtualconcierge-ai-cluster-centralus",
+                "clusterName": "aks-sln-vc-ai-cluster-centus",
                 "rules": [
                   {
                     "record": "node:windows_node:sum",
@@ -1387,17 +1387,17 @@
             },
             {
               "location": "centralus",
-              "name": "NodeAndKubernetesRecordingRulesRuleGroup-Win-aks-sln-virtualconcierge-ai-clu",
+              "name": "NodeAndKubernetesRecordingRulesRuleGroup-Win-aks-sln-vc-ai-clu",
               "type": "Microsoft.AlertsManagement/prometheusRuleGroups",
               "properties": {
                 "description": "Node and Kubernetes Recording Rules RuleGroup for Windows",
                 "enabled": false,
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus",
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.monitor/accounts/amn-sln-vc-ai-cus",
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus"
                 ],
                 "interval": "PT1M",
-                "clusterName": "aks-sln-virtualconcierge-ai-cluster-centralus",
+                "clusterName": "aks-sln-vc-ai-cluster-centus",
                 "rules": [
                   {
                     "record": "node:windows_node_filesystem_usage:",
@@ -1474,17 +1474,17 @@
             },
             {
               "location": "centralus",
-              "name": "UXRecordingRulesRuleGroup-Win - aks-sln-virtualconcierge-ai-cluster-centralu",
+              "name": "UXRecordingRulesRuleGroup-Win - aks-sln-vc-ai-cluster-centralu",
               "type": "Microsoft.AlertsManagement/prometheusRuleGroups",
               "properties": {
                 "description": "UX Recording Rules for Windows",
                 "enabled": false,
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus",
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.monitor/accounts/amn-sln-vc-ai-cus",
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus"
                 ],
                 "interval": "PT1M",
-                "clusterName": "aks-sln-virtualconcierge-ai-cluster-centralus",
+                "clusterName": "aks-sln-vc-ai-cluster-centus",
                 "rules": [
                   {
                     "record": "ux:pod_cpu_usage_windows:sum_irate",
@@ -1536,7 +1536,7 @@
       "apiVersion": "2019-05-01",
       "name": "CreateAzureMonitorWorkspace-20260316174520-65",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "Microsoft.Resources/deployments/CreatePromDCE-20260316174520-11"
       ],
@@ -1548,7 +1548,7 @@
           "resources": [
             {
               "type": "microsoft.monitor/accounts",
-              "name": "amn-sln-virtualconcierge-ai-cus",
+              "name": "amn-sln-vc-ai-cus",
               "location": "centralus",
               "properties": {},
               "apiVersion": "2023-04-03",
@@ -1562,7 +1562,7 @@
       "type": "Microsoft.Resources/deployments",
       "apiVersion": "2019-05-01",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "name": "CreateGrafanaWorkspace-20260316174520-87",
       "properties": {
         "mode": "Incremental",
@@ -1572,7 +1572,7 @@
           "resources": [
             {
               "type": "microsoft.dashboard/grafana",
-              "name": "grafana-sln-virtualconcierge-ai-cus",
+              "name": "grafana-vc-ai-cus",
               "location": "centralus",
               "identity": {
                 "type": "SystemAssigned"
@@ -1587,7 +1587,7 @@
           "outputs": {
             "msiPrincipalId": {
               "type": "string",
-              "value": "[reference(resourceId('microsoft.dashboard/grafana', 'grafana-sln-virtualconcierge-ai-cus'), '2022-08-01', 'Full').identity.principalId]"
+              "value": "[reference(resourceId('microsoft.dashboard/grafana', 'grafana-vc-ai-cus'), '2022-08-01', 'Full').identity.principalId]"
             }
           }
         },
@@ -1604,7 +1604,7 @@
       "apiVersion": "2019-05-01",
       "name": "AddAdministratorRoleForGrafana-20260316174520-97",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "Microsoft.Resources/deployments/CreateGrafanaWorkspace-20260316174520-87"
       ],
@@ -1618,9 +1618,9 @@
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
               "name": "8b5c8b1a-b15c-1fc6-2c4a-d63781f8b503",
-              "scope": "microsoft.dashboard/grafana/grafana-sln-virtualconcierge-ai-cus",
+              "scope": "microsoft.dashboard/grafana/grafana-vc-ai-cus",
               "properties": {
-                "roleDefinitionId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.dashboard/grafana/grafana-sln-virtualconcierge-ai-cus/providers/Microsoft.Authorization/roleDefinitions/22926164-76b3-42b3-bc55-97df8dab3e41",
+                "roleDefinitionId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.dashboard/grafana/grafana-vc-ai-cus/providers/Microsoft.Authorization/roleDefinitions/22926164-76b3-42b3-bc55-97df8dab3e41",
                 "principalId": "310ae4f1-85f7-472f-9d2b-da9279461d95"
               }
             }
@@ -1633,7 +1633,7 @@
       "apiVersion": "2019-05-01",
       "name": "AddMRRToGrafMSIForGraf-20260316174520-77",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "Microsoft.Resources/deployments/CreateGrafanaWorkspace-20260316174520-87"
       ],
@@ -1648,7 +1648,7 @@
               "apiVersion": "2022-04-01",
               "name": "856071d9-5247-e20c-ec6b-6e48dc48ae9f",
               "properties": {
-                "roleDefinitionId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.dashboard/grafana/grafana-sln-virtualconcierge-ai-cus/providers/Microsoft.Authorization/roleDefinitions/43d0d8ad-25c7-4714-9337-8ba259a9fe05",
+                "roleDefinitionId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.dashboard/grafana/grafana-vc-ai-cus/providers/Microsoft.Authorization/roleDefinitions/43d0d8ad-25c7-4714-9337-8ba259a9fe05",
                 "principalId": "[reference('CreateGrafanaWorkspace-20260316174520-87').outputs.msiPrincipalId.value]"
               }
             }
@@ -1660,7 +1660,7 @@
       "type": "Microsoft.Resources/deployments",
       "name": "AddMonitorDataReaderRoleAssignmentToGraphanaMS-20260316174520-17",
       "apiVersion": "2019-05-01",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
       "dependsOn": [
         "Microsoft.Resources/deployments/CreateAzureMonitorWorkspace-20260316174520-65",
@@ -1679,11 +1679,11 @@
               "apiVersion": "2022-04-01",
               "name": "f2ad4e19-83a7-75bc-37ab-321d4eb03d1c",
               "properties": {
-                "roleDefinitionId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus/providers/Microsoft.Authorization/roleDefinitions/b0d8363b-8ddd-447d-831f-62ca05bff136",
+                "roleDefinitionId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.monitor/accounts/amn-sln-vc-ai-cus/providers/Microsoft.Authorization/roleDefinitions/b0d8363b-8ddd-447d-831f-62ca05bff136",
                 "principalId": "[reference('CreateGrafanaWorkspace-20260316174520-87').outputs.msiPrincipalId.value]",
                 "principalType": "ServicePrincipal"
               },
-              "scope": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus"
+              "scope": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.monitor/accounts/amn-sln-vc-ai-cus"
             }
           ]
         }
@@ -1693,7 +1693,7 @@
       "type": "Microsoft.Resources/deployments",
       "name": "AddAMWIntegrationToGrafana-20260316174520-70",
       "apiVersion": "2019-05-01",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
       "properties": {
         "mode": "Incremental",
@@ -1705,12 +1705,12 @@
               "type": "Microsoft.Dashboard/grafana",
               "apiVersion": "2022-08-01",
               "location": "centralus",
-              "name": "grafana-sln-virtualconcierge-ai-cus",
+              "name": "grafana-vc-ai-cus",
               "properties": {
                 "grafanaIntegrations": {
                   "azureMonitorWorkspaceIntegrations": [
                     {
-                      "azureMonitorWorkspaceResourceId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus"
+                      "azureMonitorWorkspaceResourceId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.monitor/accounts/amn-sln-vc-ai-cus"
                     }
                   ]
                 }
@@ -1746,7 +1746,7 @@
               "type": "microsoft.containerservice/managedclusters",
               "location": "[parameters('location')]",
               "sku": "[parameters('clusterSku')]",
-              "name": "aks-sln-virtualconcierge-ai-cluster-centralus",
+              "name": "aks-sln-vc-ai-cluster-centus",
               "properties": {
                 "kubernetesVersion": "[parameters('kubernetesVersion')]",
                 "enableRBAC": "[parameters('enableRBAC')]",
@@ -1760,7 +1760,7 @@
                 },
                 "agentPoolProfiles": [
                   {
-                    "name": "agntpoolvirtualconcierge",
+                    "name": "agntpoolvc",
                     "osDiskSizeGB": "[parameters('osDiskSizeGB')]",
                     "count": 1,
                     "enableAutoScaling": true,
@@ -1861,7 +1861,7 @@
         }
       },
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus"
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus"
     },
     {
       "name": "InsightsActionGroupDepl-74d1eed1-0668-1e4f-a920-5481e016e66b",
@@ -1902,7 +1902,7 @@
       "type": "Microsoft.Resources/deployments",
       "apiVersion": "2021-04-01",
       "dependsOn": [
-        "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus",
+        "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus",
         "[concat('Microsoft.Resources/deployments/', 'InsightsActionGroupDepl-74d1eed1-0668-1e4f-a920-5481e016e66b')]"
       ],
       "properties": {
@@ -1914,13 +1914,13 @@
             {
               "type": "microsoft.insights/metricAlerts",
               "apiVersion": "2018-03-01",
-              "name": "CPU Usage Percentage - aks-sln-virtualconcierge-ai-cluster-centralus",
+              "name": "CPU Usage Percentage - aks-sln-vc-ai-cluster-centus",
               "location": "Global",
               "properties": {
                 "severity": 3,
                 "enabled": true,
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus"
                 ],
                 "evaluationFrequency": "PT5M",
                 "windowSize": "PT5M",
@@ -1953,13 +1953,13 @@
             {
               "type": "microsoft.insights/metricAlerts",
               "apiVersion": "2018-03-01",
-              "name": "Memory Working Set Percentage - aks-sln-virtualconcierge-ai-cluster-centralus",
+              "name": "Memory Working Set Percentage - aks-sln-vc-ai-cluster-centus",
               "location": "Global",
               "properties": {
                 "severity": 3,
                 "enabled": true,
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus"
                 ],
                 "evaluationFrequency": "PT5M",
                 "windowSize": "PT5M",
@@ -1998,7 +1998,7 @@
       "type": "Microsoft.Resources/deployments",
       "apiVersion": "2021-04-01",
       "dependsOn": [
-        "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus",
+        "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus",
         "[concat('Microsoft.Resources/deployments/', 'InsightsActionGroupDepl-74d1eed1-0668-1e4f-a920-5481e016e66b')]",
         "Microsoft.Resources/deployments/CreateAzureMonitorWorkspace-20260316174520-65"
       ],
@@ -2009,7 +2009,7 @@
           "contentVersion": "1.0.0.0",
           "resources": [
             {
-              "name": "Prometheus Recommended Cluster level Alerts - aks-sln-virtualconcierge-ai-cluster-centralus",
+              "name": "Prometheus Recommended Cluster level Alerts - aks-sln-vc-ai-cluster-centus",
               "type": "Microsoft.AlertsManagement/prometheusRuleGroups",
               "apiVersion": "2023-03-01",
               "location": "centralus",
@@ -2018,10 +2018,10 @@
                 "contentVersion": "1.0.0.0",
                 "description": "Cluster level Alert RuleGroup-RecommendedAlerts",
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus",
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus",
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.monitor/accounts/amn-sln-vc-ai-cus"
                 ],
-                "clusterName": "aks-sln-virtualconcierge-ai-cluster-centralus",
+                "clusterName": "aks-sln-vc-ai-cluster-centus",
                 "location": "centralus",
                 "rules": [
                   {
@@ -2042,7 +2042,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2062,7 +2062,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2082,7 +2082,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2102,7 +2102,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2122,7 +2122,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2142,7 +2142,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2162,7 +2162,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2182,7 +2182,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2202,7 +2202,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2222,7 +2222,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2242,7 +2242,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2251,7 +2251,7 @@
               }
             },
             {
-              "name": "Prometheus Recommended Node level Alerts - aks-sln-virtualconcierge-ai-cluster-centralus",
+              "name": "Prometheus Recommended Node level Alerts - aks-sln-vc-ai-cluster-centus",
               "type": "Microsoft.AlertsManagement/prometheusRuleGroups",
               "apiVersion": "2023-03-01",
               "location": "centralus",
@@ -2260,10 +2260,10 @@
                 "contentVersion": "1.0.0.0",
                 "description": "Node level Alert RuleGroup-RecommendedAlerts",
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus",
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus",
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.monitor/accounts/amn-sln-vc-ai-cus"
                 ],
-                "clusterName": "aks-sln-virtualconcierge-ai-cluster-centralus",
+                "clusterName": "aks-sln-vc-ai-cluster-centus",
                 "location": "centralus",
                 "rules": [
                   {
@@ -2281,7 +2281,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2301,7 +2301,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2310,7 +2310,7 @@
               }
             },
             {
-              "name": "Prometheus Recommended Pod level Alerts - aks-sln-virtualconcierge-ai-cluster-centralus",
+              "name": "Prometheus Recommended Pod level Alerts - aks-sln-vc-ai-cluster-centus",
               "type": "Microsoft.AlertsManagement/prometheusRuleGroups",
               "apiVersion": "2023-03-01",
               "location": "centralus",
@@ -2319,10 +2319,10 @@
                 "contentVersion": "1.0.0.0",
                 "description": "Pod level Alert RuleGroup-RecommendedAlerts",
                 "scopes": [
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus",
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.monitor/accounts/amn-sln-virtualconcierge-ai-cus"
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus",
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.monitor/accounts/amn-sln-vc-ai-cus"
                 ],
-                "clusterName": "aks-sln-virtualconcierge-ai-cluster-centralus",
+                "clusterName": "aks-sln-vc-ai-cluster-centus",
                 "location": "centralus",
                 "rules": [
                   {
@@ -2340,7 +2340,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2360,7 +2360,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2380,7 +2380,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2400,7 +2400,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2420,7 +2420,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2440,7 +2440,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2460,7 +2460,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2480,7 +2480,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2500,7 +2500,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2520,7 +2520,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2540,7 +2540,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2560,7 +2560,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2580,7 +2580,7 @@
                     "severity": 3,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2600,7 +2600,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2620,7 +2620,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2640,7 +2640,7 @@
                     "severity": 4,
                     "actions": [
                       {
-                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
+                        "actionGroupId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.insights/actiongroups/RecommendedAlertRules-AG-23f7b5",
                         "webhookProperties": {}
                       }
                     ]
@@ -2656,9 +2656,9 @@
       "type": "Microsoft.ContainerService/managedClusters/managedNamespaces",
       "apiVersion": "2025-09-01",
       "dependsOn": [
-        "Microsoft.ContainerService/managedClusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+        "Microsoft.ContainerService/managedClusters/aks-sln-vc-ai-cluster-centus"
       ],
-      "name": "aks-sln-virtualconcierge-ai-cluster-centralus/ns-virtualconcierge-ai-centralus",
+      "name": "aks-sln-vc-ai-cluster-centus/ns-vc-ai-centus",
       "location": "centralus",
       "properties": {
         "labels": {},
@@ -2682,7 +2682,7 @@
       "apiVersion": "2019-05-01",
       "name": "CreateLogAnalyticsWorkspace-ContainerInsights",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "[concat('Microsoft.ContainerService/managedClusters/', parameters('resourceName'))]"
       ],
@@ -2714,7 +2714,7 @@
       "apiVersion": "2019-05-01",
       "name": "CreateContainerInsightsDCR-Logs",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "Microsoft.Resources/deployments/CreateLogAnalyticsWorkspace-ContainerInsights"
       ],
@@ -2727,7 +2727,7 @@
             {
               "type": "Microsoft.Insights/dataCollectionRules",
               "apiVersion": "2022-06-01",
-              "name": "MSCI-centralus-aks-sln-virtualconcierge-ai-cluster-centralus",
+              "name": "MSCI-centus-aks-sln-vc-ai-cluster-centus",
               "location": "centralus",
               "kind": "Linux",
               "properties": {
@@ -2752,7 +2752,7 @@
                 "destinations": {
                   "logAnalytics": [
                     {
-                      "workspaceResourceId": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'))]",
+                      "workspaceResourceId": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'))]",
                       "name": "LogAnalyticsWorkspaceDestination"
                     }
                   ]
@@ -2779,7 +2779,7 @@
       "apiVersion": "2019-05-01",
       "name": "CreateContainerInsightsDCRA-Logs",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "Microsoft.Resources/deployments/CreateContainerInsightsDCR-Logs"
       ],
@@ -2795,10 +2795,10 @@
               "name": "ContainerInsightsExtension",
               "properties": {
                 "description": "Associação da regra de coleta de dados para Container Insights. A exclusão interromperá a coleta de logs dos containers para este Cluster AKS.",
-                "dataCollectionRuleId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.Insights/dataCollectionRules/MSCI-centralus-aks-sln-virtualconcierge-ai-cluster-centralus"
+                "dataCollectionRuleId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.Insights/dataCollectionRules/MSCI-centus-aks-sln-vc-ai-cluster-centus"
               },
-              "id": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.containerservice/managedclusters/aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.Insights/dataCollectionRuleAssociations/ContainerInsightsExtension",
-              "scope": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.containerservice/managedclusters/aks-sln-virtualconcierge-ai-cluster-centralus"
+              "id": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.containerservice/managedclusters/aks-sln-vc-ai-cluster-centus/providers/Microsoft.Insights/dataCollectionRuleAssociations/ContainerInsightsExtension",
+              "scope": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.containerservice/managedclusters/aks-sln-vc-ai-cluster-centus"
             }
           ]
         }
@@ -2809,7 +2809,7 @@
       "apiVersion": "2019-05-01",
       "name": "AddLogAnalyticsReaderToGrafana",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "Microsoft.Resources/deployments/CreateLogAnalyticsWorkspace-ContainerInsights",
         "Microsoft.Resources/deployments/CreateGrafanaWorkspace-20260316174520-87"
@@ -2827,11 +2827,11 @@
               "apiVersion": "2022-04-01",
               "name": "a3f2e1d4-9b7c-4e5f-8a6d-2b1c3d4e5f6a",
               "properties": {
-                "roleDefinitionId": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'), '/providers/Microsoft.Authorization/roleDefinitions/73c42c96-874c-492b-b04d-ab87d138a893')]",
+                "roleDefinitionId": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'), '/providers/Microsoft.Authorization/roleDefinitions/73c42c96-874c-492b-b04d-ab87d138a893')]",
                 "principalId": "[reference('CreateGrafanaWorkspace-20260316174520-87').outputs.msiPrincipalId.value]",
                 "principalType": "ServicePrincipal"
               },
-              "scope": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'))]"
+              "scope": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'))]"
             }
           ]
         }
@@ -2842,7 +2842,7 @@
       "apiVersion": "2019-05-01",
       "name": "CreateGrafanaDashboardManagedIdentity",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "Microsoft.Resources/deployments/CreateGrafanaWorkspace-20260316174520-87"
       ],
@@ -2878,7 +2878,7 @@
       "apiVersion": "2019-05-01",
       "name": "AssignGrafanaAdminToProvisionerIdentity",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "Microsoft.Resources/deployments/CreateGrafanaDashboardManagedIdentity",
         "Microsoft.Resources/deployments/CreateGrafanaWorkspace-20260316174520-87"
@@ -2893,9 +2893,9 @@
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
               "name": "b4c5d6e7-f8a9-4b0c-1d2e-3f4a5b6c7d8e",
-              "scope": "microsoft.dashboard/grafana/grafana-sln-virtualconcierge-ai-cus",
+              "scope": "microsoft.dashboard/grafana/grafana-vc-ai-cus",
               "properties": {
-                "roleDefinitionId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.dashboard/grafana/grafana-sln-virtualconcierge-ai-cus/providers/Microsoft.Authorization/roleDefinitions/22926164-76b3-42b3-bc55-97df8dab3e41",
+                "roleDefinitionId": "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourcegroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.dashboard/grafana/grafana-vc-ai-cus/providers/Microsoft.Authorization/roleDefinitions/22926164-76b3-42b3-bc55-97df8dab3e41",
                 "principalId": "[reference('CreateGrafanaDashboardManagedIdentity').outputs.principalId.value]",
                 "principalType": "ServicePrincipal"
               }
@@ -2909,7 +2909,7 @@
       "apiVersion": "2019-05-01",
       "name": "ProvisionGrafanaKubernetesPodLogsDashboard",
       "subscriptionId": "2f4d77d2-3144-4ee8-8da6-373b8749275d",
-      "resourceGroup": "rg-aks-sln-virtualconcierge-ai-cluster-centralus",
+      "resourceGroup": "rg-aks-sln-vc-ai-cluster-centus",
       "dependsOn": [
         "Microsoft.Resources/deployments/AssignGrafanaAdminToProvisionerIdentity",
         "Microsoft.Resources/deployments/AddAMWIntegrationToGrafana-20260316174520-70",
@@ -2930,7 +2930,7 @@
               "identity": {
                 "type": "UserAssigned",
                 "userAssignedIdentities": {
-                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.ManagedIdentity/userAssignedIdentities/mi-grafana-dashboard-provisioner": {}
+                  "/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.ManagedIdentity/userAssignedIdentities/mi-grafana-dashboard-provisioner": {}
                 }
               },
               "properties": {
@@ -2941,11 +2941,11 @@
                 "environmentVariables": [
                   {
                     "name": "GRAFANA_ENDPOINT",
-                    "value": "[concat('https://', reference('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/microsoft.dashboard/grafana/grafana-sln-virtualconcierge-ai-cus', '2022-08-01').endpoint)]"
+                    "value": "[concat('https://', reference('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/microsoft.dashboard/grafana/grafana-vc-ai-cus', '2022-08-01').endpoint)]"
                   },
                   {
                     "name": "LAW_RESOURCE_ID",
-                    "value": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-virtualconcierge-ai-cluster-centralus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'))]"
+                    "value": "[concat('/subscriptions/2f4d77d2-3144-4ee8-8da6-373b8749275d/resourceGroups/rg-aks-sln-vc-ai-cluster-centus/providers/Microsoft.OperationalInsights/workspaces/', parameters('workspaceName'))]"
                   }
                 ],
                 "scriptContent": "# EN: Acquire access token for Grafana API using the Managed Identity\n# PT-BR: Obtem token de acesso para a API do Grafana usando a Managed Identity\n$tokenResponse = Invoke-RestMethod -Uri 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=ce34e7e5-485f-4d76-964f-b3d2b16d1e4f' -Headers @{Metadata='true'} -Method GET\n$token = $tokenResponse.access_token\n\n$headers = @{\n    'Authorization' = \"Bearer $token\"\n    'Content-Type'  = 'application/json'\n}\n\n# EN: Get the Log Analytics data source uid already registered in this Grafana instance (provisioned by Azure Monitor integration)\n# PT-BR: Obtem o uid da datasource Log Analytics ja registrada nesta instancia do Grafana\n$datasources = Invoke-RestMethod -Uri \"$env:GRAFANA_ENDPOINT/api/datasources\" -Headers $headers -Method GET\n$lawDs = $datasources | Where-Object { $_.type -eq 'grafana-azure-monitor-datasource' } | Select-Object -First 1\n$dsUid = if ($lawDs) { $lawDs.uid } else { 'azure-monitor-datasource' }\n\n# EN: Dashboard JSON — DataDog-style Kubernetes Pod Logs dashboard\n# PT-BR: JSON do dashboard estilo DataDog para logs de pods do Kubernetes\n$dashboard = @{\n  dashboard = @{\n    id          = $null\n    uid         = 'aks-k8s-pod-logs-v1'\n    title       = 'Kubernetes Pod Logs - AKS VirtualConcierge'\n    description = 'EN: Real-time Kubernetes pod logs dashboard (DataDog-style). PT-BR: Dashboard de logs em tempo real dos pods do Kubernetes.'\n    tags        = @('kubernetes', 'aks', 'logs', 'pods', 'containers')\n    timezone    = 'browser'\n    schemaVersion = 36\n    version     = 1\n    refresh     = '30s'\n    time        = @{ from = 'now-1h'; to = 'now' }\n    timepicker  = @{}\n    templating  = @{\n      list = @(\n        @{\n          name        = 'namespace'\n          label       = 'Namespace'\n          type        = 'query'\n          datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          query       = @{\n            rawQuery    = $true\n            rawMode     = $true\n            azureLogAnalytics = @{\n              query       = \"ContainerLogV2 | where TimeGenerated >= ago(1h) | summarize by Namespace | sort by Namespace asc\"\n              resources   = @($env:LAW_RESOURCE_ID)\n              resultFormat = 'table'\n            }\n          }\n          refresh     = 2\n          includeAll  = $true\n          multi       = $false\n          current     = @{ value = 'All'; text = 'All' }\n          sort        = 1\n        },\n        @{\n          name        = 'pod'\n          label       = 'Pod'\n          type        = 'query'\n          datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          query       = @{\n            rawQuery    = $true\n            rawMode     = $true\n            azureLogAnalytics = @{\n              query       = \"ContainerLogV2 | where TimeGenerated >= ago(1h) | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | summarize by PodName | sort by PodName asc\"\n              resources   = @($env:LAW_RESOURCE_ID)\n              resultFormat = 'table'\n            }\n          }\n          refresh     = 2\n          includeAll  = $true\n          multi       = $true\n          current     = @{ value = 'All'; text = 'All' }\n          sort        = 1\n        },\n        @{\n          name        = 'container'\n          label       = 'Container'\n          type        = 'query'\n          datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          query       = @{\n            rawQuery    = $true\n            rawMode     = $true\n            azureLogAnalytics = @{\n              query       = \"ContainerLogV2 | where TimeGenerated >= ago(1h) | where PodName in ('`${pod}') or '`${pod}' == 'All' | summarize by ContainerName | sort by ContainerName asc\"\n              resources   = @($env:LAW_RESOURCE_ID)\n              resultFormat = 'table'\n            }\n          }\n          refresh     = 2\n          includeAll  = $true\n          multi       = $false\n          current     = @{ value = 'All'; text = 'All' }\n          sort        = 1\n        },\n        @{\n          name        = 'severity'\n          label       = 'Log Level'\n          type        = 'custom'\n          options     = @(\n            @{ text = 'All';   value = 'All';   selected = $true  },\n            @{ text = 'Error'; value = 'Error'; selected = $false },\n            @{ text = 'Warn';  value = 'Warn';  selected = $false },\n            @{ text = 'Info';  value = 'Info';  selected = $false }\n          )\n          current     = @{ value = 'All'; text = 'All' }\n          includeAll  = $false\n          multi       = $false\n        },\n        @{\n          name        = 'search'\n          label       = 'Search'\n          type        = 'textbox'\n          query       = ''\n          current     = @{ value = ''; text = '' }\n          hide        = 0\n          options     = @()\n          skipUrlSync = $false\n        }\n      )\n    }\n    panels = @(\n      @{\n        id          = 1\n        type        = 'stat'\n        title       = 'Total Log Lines (1h)'\n        description = 'EN: Total log lines in the last hour. PT-BR: Total de linhas de log na ultima hora.'\n        gridPos     = @{ x = 0; y = 0; w = 4; h = 4 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{ reduceOptions = @{ calcs = @('lastNotNull') }; colorMode = 'background'; graphMode = 'area'; orientation = 'auto' }\n        fieldConfig = @{ defaults = @{ color = @{ mode = 'thresholds' }; thresholds = @{ mode = 'absolute'; steps = @(@{ color = 'green'; value = $null }, @{ color = 'orange'; value = 10000 }, @{ color = 'red'; value = 100000 }) } } }\n        targets     = @(@{\n          datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          queryType  = 'Azure Log Analytics'\n          azureLogAnalytics = @{\n            query       = \"ContainerLogV2 | where TimeGenerated >= ago(1h) | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | where PodName in ('`${pod}') or '`${pod}' == 'All' | count\"\n            resources   = @($env:LAW_RESOURCE_ID)\n            resultFormat = 'table'\n          }\n        })\n      },\n      @{\n        id          = 2\n        type        = 'stat'\n        title       = 'Error Log Lines (1h)'\n        description = 'EN: Error log lines in the last hour. PT-BR: Linhas de log com erro na ultima hora.'\n        gridPos     = @{ x = 4; y = 0; w = 4; h = 4 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{ reduceOptions = @{ calcs = @('lastNotNull') }; colorMode = 'background'; graphMode = 'area'; orientation = 'auto' }\n        fieldConfig = @{ defaults = @{ color = @{ mode = 'thresholds' }; thresholds = @{ mode = 'absolute'; steps = @(@{ color = 'green'; value = $null }, @{ color = 'yellow'; value = 1 }, @{ color = 'red'; value = 100 }) } } }\n        targets     = @(@{\n          datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          queryType  = 'Azure Log Analytics'\n          azureLogAnalytics = @{\n            query       = \"ContainerLogV2 | where TimeGenerated >= ago(1h) | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | where PodName in ('`${pod}') or '`${pod}' == 'All' | where LogLevel == 'Error' or LogMessage has_any('error', 'ERROR', 'FATAL', 'fatal', 'exception', 'Exception') | count\"\n            resources   = @($env:LAW_RESOURCE_ID)\n            resultFormat = 'table'\n          }\n        })\n      },\n      @{\n        id          = 3\n        type        = 'stat'\n        title       = 'Unique Pods Logging'\n        description = 'EN: Number of pods actively writing logs. PT-BR: Numero de pods gravando logs ativamente.'\n        gridPos     = @{ x = 8; y = 0; w = 4; h = 4 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{ reduceOptions = @{ calcs = @('lastNotNull') }; colorMode = 'value'; graphMode = 'none' }\n        fieldConfig = @{ defaults = @{ color = @{ mode = 'fixed'; fixedColor = 'blue' } } }\n        targets     = @(@{\n          datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          queryType  = 'Azure Log Analytics'\n          azureLogAnalytics = @{\n            query       = \"ContainerLogV2 | where TimeGenerated >= ago(1h) | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | summarize dcount(PodName)\"\n            resources   = @($env:LAW_RESOURCE_ID)\n            resultFormat = 'table'\n          }\n        })\n      },\n      @{\n        id          = 4\n        type        = 'stat'\n        title       = 'Unique Namespaces'\n        description = 'EN: Number of namespaces with active logs. PT-BR: Numero de namespaces com logs ativos.'\n        gridPos     = @{ x = 12; y = 0; w = 4; h = 4 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{ reduceOptions = @{ calcs = @('lastNotNull') }; colorMode = 'value'; graphMode = 'none' }\n        fieldConfig = @{ defaults = @{ color = @{ mode = 'fixed'; fixedColor = 'purple' } } }\n        targets     = @(@{\n          datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          queryType  = 'Azure Log Analytics'\n          azureLogAnalytics = @{\n            query       = \"ContainerLogV2 | where TimeGenerated >= ago(1h) | summarize dcount(Namespace)\"\n            resources   = @($env:LAW_RESOURCE_ID)\n            resultFormat = 'table'\n          }\n        })\n      },\n      @{\n        id          = 5\n        type        = 'timeseries'\n        title       = 'Log Volume Over Time'\n        description = 'EN: Log lines per minute across selected pods. PT-BR: Linhas de log por minuto nos pods selecionados.'\n        gridPos     = @{ x = 0; y = 4; w = 24; h = 8 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{ tooltip = @{ mode = 'multi' }; legend = @{ displayMode = 'table'; placement = 'bottom' } }\n        fieldConfig = @{ defaults = @{ custom = @{ lineWidth = 2; fillOpacity = 10; gradientMode = 'opacity' }; color = @{ mode = 'palette-classic' } } }\n        targets     = @(@{\n          datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          queryType  = 'Azure Log Analytics'\n          azureLogAnalytics = @{\n            query       = \"ContainerLogV2 | where TimeGenerated >= `$__timeFrom and TimeGenerated <= `$__timeTo | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | where PodName in ('`${pod}') or '`${pod}' == 'All' | summarize LogCount = count() by bin(TimeGenerated, `$__interval), PodName | order by TimeGenerated asc\"\n            resources   = @($env:LAW_RESOURCE_ID)\n            resultFormat = 'time_series'\n          }\n        })\n      },\n      @{\n        id          = 6\n        type        = 'timeseries'\n        title       = 'Error Rate Over Time'\n        description = 'EN: Error and warning log lines per minute. PT-BR: Linhas de erro e aviso por minuto.'\n        gridPos     = @{ x = 0; y = 12; w = 12; h = 7 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{ tooltip = @{ mode = 'multi' }; legend = @{ displayMode = 'table'; placement = 'bottom' } }\n        fieldConfig = @{ defaults = @{ custom = @{ lineWidth = 2; fillOpacity = 15 }; color = @{ mode = 'palette-classic' } }; overrides = @(@{ matcher = @{ id = 'byName'; options = 'Error' }; properties = @(@{ id = 'color'; value = @{ mode = 'fixed'; fixedColor = 'red' } }) }, @{ matcher = @{ id = 'byName'; options = 'Warning' }; properties = @(@{ id = 'color'; value = @{ mode = 'fixed'; fixedColor = 'orange' } }) }) }\n        targets     = @(\n          @{\n            datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n            queryType  = 'Azure Log Analytics'\n            azureLogAnalytics = @{\n              query       = \"ContainerLogV2 | where TimeGenerated >= `$__timeFrom and TimeGenerated <= `$__timeTo | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | where PodName in ('`${pod}') or '`${pod}' == 'All' | where LogLevel == 'Error' or LogMessage has_any('error','ERROR','FATAL','fatal','exception','Exception') | summarize Error = count() by bin(TimeGenerated, `$__interval) | order by TimeGenerated asc\"\n              resources   = @($env:LAW_RESOURCE_ID)\n              resultFormat = 'time_series'\n            }\n          },\n          @{\n            datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n            queryType  = 'Azure Log Analytics'\n            azureLogAnalytics = @{\n              query       = \"ContainerLogV2 | where TimeGenerated >= `$__timeFrom and TimeGenerated <= `$__timeTo | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | where PodName in ('`${pod}') or '`${pod}' == 'All' | where LogLevel == 'Warning' or LogMessage has_any('warn','WARN','WARNING','warning') | summarize Warning = count() by bin(TimeGenerated, `$__interval) | order by TimeGenerated asc\"\n              resources   = @($env:LAW_RESOURCE_ID)\n              resultFormat = 'time_series'\n            }\n          }\n        )\n      },\n      @{\n        id          = 7\n        type        = 'piechart'\n        title       = 'Log Distribution by Namespace'\n        description = 'EN: Share of log lines per namespace. PT-BR: Distribuicao de logs por namespace.'\n        gridPos     = @{ x = 12; y = 12; w = 12; h = 7 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{ pieType = 'donut'; legend = @{ displayMode = 'table'; placement = 'right'; values = @('value', 'percent') }; tooltip = @{ mode = 'single' } }\n        fieldConfig = @{ defaults = @{ color = @{ mode = 'palette-classic' } } }\n        targets     = @(@{\n          datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          queryType  = 'Azure Log Analytics'\n          azureLogAnalytics = @{\n            query       = \"ContainerLogV2 | where TimeGenerated >= `$__timeFrom and TimeGenerated <= `$__timeTo | summarize count() by Namespace | sort by count_ desc\"\n            resources   = @($env:LAW_RESOURCE_ID)\n            resultFormat = 'table'\n          }\n        })\n      },\n      @{\n        id          = 8\n        type        = 'table'\n        title       = 'Top Pods by Log Volume'\n        description = 'EN: Ranking of most active pods by log lines. PT-BR: Ranking dos pods mais ativos por volume de logs.'\n        gridPos     = @{ x = 0; y = 19; w = 12; h = 8 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{ sortBy = @(@{ displayName = 'LogCount'; desc = $true }) }\n        fieldConfig = @{ defaults = @{}; overrides = @(@{ matcher = @{ id = 'byName'; options = 'LogCount' }; properties = @(@{ id = 'custom.displayMode'; value = 'color-background' }, @{ id = 'thresholds'; value = @{ mode = 'absolute'; steps = @(@{ color = 'green'; value = $null }, @{ color = 'orange'; value = 1000 }, @{ color = 'red'; value = 10000 }) } }) }) }\n        targets     = @(@{\n          datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          queryType  = 'Azure Log Analytics'\n          azureLogAnalytics = @{\n            query       = \"ContainerLogV2 | where TimeGenerated >= `$__timeFrom and TimeGenerated <= `$__timeTo | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | summarize LogCount = count() by PodName, Namespace, ContainerName | sort by LogCount desc | take 20\"\n            resources   = @($env:LAW_RESOURCE_ID)\n            resultFormat = 'table'\n          }\n        })\n      },\n      @{\n        id          = 9\n        type        = 'table'\n        title       = 'Recent Errors'\n        description = 'EN: Latest error and exception log entries. PT-BR: Entradas de log de erro e excecao mais recentes.'\n        gridPos     = @{ x = 12; y = 19; w = 12; h = 8 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{ sortBy = @(@{ displayName = 'TimeGenerated'; desc = $true }) }\n        fieldConfig = @{ defaults = @{}; overrides = @(@{ matcher = @{ id = 'byName'; options = 'LogMessage' }; properties = @(@{ id = 'custom.width'; value = 600 }) }) }\n        targets     = @(@{\n          datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          queryType  = 'Azure Log Analytics'\n          azureLogAnalytics = @{\n            query       = \"ContainerLogV2 | where TimeGenerated >= `$__timeFrom and TimeGenerated <= `$__timeTo | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | where PodName in ('`${pod}') or '`${pod}' == 'All' | where LogLevel == 'Error' or LogMessage has_any('error','ERROR','FATAL','fatal','exception','Exception','panic','PANIC') | project TimeGenerated, Namespace, PodName, ContainerName, LogMessage | sort by TimeGenerated desc | take 50\"\n            resources   = @($env:LAW_RESOURCE_ID)\n            resultFormat = 'table'\n          }\n        })\n      },\n      @{\n        id          = 10\n        type        = 'logs'\n        title       = 'Live Pod Logs'\n        description = 'EN: Full log stream for selected pod and container. PT-BR: Stream completo de logs do pod e container selecionados.'\n        gridPos     = @{ x = 0; y = 27; w = 24; h = 14 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{ dedupStrategy = 'none'; enableLogDetails = $true; prettifyLogMessage = $false; showCommonLabels = $false; showLabels = $true; showTime = $true; sortOrder = 'Descending'; wrapLogMessage = $true }\n        targets     = @(@{\n          datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          queryType  = 'Azure Log Analytics'\n          azureLogAnalytics = @{\n            query       = \"ContainerLogV2 | where TimeGenerated >= `$__timeFrom and TimeGenerated <= `$__timeTo | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | where PodName in ('`${pod}') or '`${pod}' == 'All' | where ContainerName == '`${container}' or '`${container}' == 'All' | where LogLevel == '`${severity}' or '`${severity}' == 'All' | where '`${search}' == '' or LogMessage has '`${search}' | project TimeGenerated, Namespace, PodName, ContainerName, LogLevel, LogMessage | sort by TimeGenerated desc | take 1000\"\n            resources   = @($env:LAW_RESOURCE_ID)\n            resultFormat = 'logs'\n          }\n        })\n      },\n      @{\n        id          = 11\n        type        = 'table'\n        title       = 'Log Lines — Line by Line'\n        description = 'EN: Every individual log line with full context. Column filters active — click column header to filter. PT-BR: Cada linha de log individualmente com contexto completo. Filtros por coluna ativos — clique no cabecalho para filtrar.'\n        gridPos     = @{ x = 0; y = 41; w = 24; h = 14 }\n        datasource  = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n        options     = @{\n          sortBy = @(@{ displayName = 'TimeGenerated'; desc = $true })\n          footer = @{ show = $false }\n        }\n        fieldConfig = @{\n          defaults  = @{ custom = @{ width = 0; minWidth = 80; filterable = $true; wrap = $true } }\n          overrides = @(\n            @{ matcher = @{ id = 'byName'; options = 'TimeGenerated' };  properties = @(@{ id = 'custom.width'; value = 200 }, @{ id = 'custom.wrap'; value = $false }) },\n            @{ matcher = @{ id = 'byName'; options = 'Namespace' };      properties = @(@{ id = 'custom.width'; value = 160 }, @{ id = 'custom.wrap'; value = $false }) },\n            @{ matcher = @{ id = 'byName'; options = 'PodName' };        properties = @(@{ id = 'custom.width'; value = 200 }, @{ id = 'custom.wrap'; value = $false }) },\n            @{ matcher = @{ id = 'byName'; options = 'ContainerName' };  properties = @(@{ id = 'custom.width'; value = 160 }, @{ id = 'custom.wrap'; value = $false }) },\n            @{ matcher = @{ id = 'byName'; options = 'LogLevel' }; properties = @(\n              @{ id = 'custom.width'; value = 90 },\n              @{ id = 'custom.wrap'; value = $false },\n              @{ id = 'custom.displayMode'; value = 'color-background' },\n              @{ id = 'mappings'; value = @(\n                @{ type = 'value'; options = @{\n                  Error   = @{ color = 'red';        index = 0 }\n                  Warning = @{ color = 'orange';     index = 1 }\n                  Warn    = @{ color = 'orange';     index = 2 }\n                  Info    = @{ color = 'light-blue'; index = 3 }\n                  Debug   = @{ color = 'gray';       index = 4 }\n                }}\n              )}\n            )},\n            @{ matcher = @{ id = 'byName'; options = 'LogMessage' }; properties = @(@{ id = 'custom.width'; value = 900 }, @{ id = 'custom.wrap'; value = $true }) }\n          )\n        }\n        targets = @(@{\n          datasource = @{ uid = $dsUid; type = 'grafana-azure-monitor-datasource' }\n          queryType  = 'Azure Log Analytics'\n          azureLogAnalytics = @{\n            query       = \"ContainerLogV2 | where TimeGenerated >= `$__timeFrom and TimeGenerated <= `$__timeTo | where Namespace == '`${namespace}' or '`${namespace}' == 'All' | where PodName in ('`${pod}') or '`${pod}' == 'All' | where ContainerName == '`${container}' or '`${container}' == 'All' | where LogLevel == '`${severity}' or '`${severity}' == 'All' | where '`${search}' == '' or LogMessage has '`${search}' | project TimeGenerated, Namespace, PodName, ContainerName, LogLevel, LogMessage | sort by TimeGenerated desc | take 2000\"\n            resources   = @($env:LAW_RESOURCE_ID)\n            resultFormat = 'table'\n          }\n        })\n      }\n    )\n  }\n  folderId  = 0\n  overwrite = $true\n  message   = 'Provisioned by ARM DeploymentScript - AKS VirtualConcierge'\n}\n\n# EN: Post the dashboard to the Grafana API\n# PT-BR: Envia o dashboard para a API do Grafana\n$body = $dashboard | ConvertTo-Json -Depth 30 -Compress\n$response = Invoke-RestMethod -Uri \"$env:GRAFANA_ENDPOINT/api/dashboards/db\" -Headers $headers -Method POST -Body $body -ContentType 'application/json'\n\nif ($response.status -eq 'success' -or $response.uid -eq 'aks-k8s-pod-logs-v1') {\n    Write-Host \"Dashboard provisioned successfully. URL: $env:GRAFANA_ENDPOINT/d/aks-k8s-pod-logs-v1\"\n    $DeploymentScriptOutputs = @{}\n    $DeploymentScriptOutputs['dashboardUrl'] = \"$env:GRAFANA_ENDPOINT/d/aks-k8s-pod-logs-v1\"\n    $DeploymentScriptOutputs['dashboardUid'] = 'aks-k8s-pod-logs-v1'\n} else {\n    throw \"Failed to provision dashboard: $($response | ConvertTo-Json)\"\n}\n"

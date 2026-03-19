@@ -6,13 +6,13 @@
             "value": "2025-05-01"
         },
         "resourceName": {
-            "value": "aks-sln-virtualconcierge-ai-cluster-centralus"
+            "value": "aks-sln-vc-ai-cluster-centus"
         },
         "location": {
             "value": "centralus"
         },
         "dnsPrefix": {
-            "value": "aks-sln-virtualconcierge-ai-cluster-centralus-dns"
+            "value": "aks-sln-vc-ai-cluster-centus-dns"
         },
         "kubernetesVersion": {
             "value": "1.34.2"
@@ -24,7 +24,7 @@
             "value": true
         },
         "nodeResourceGroup": {
-            "value": "infra-rec-aks-sln-virtualconcierge-ai-cluster-centralus"
+            "value": "infra-rec-aks-sln-vc-ai-cluster-centus"
         },
         "clusterSku": {
             "value": {
@@ -110,7 +110,7 @@
             "value": "acrvirtualconciergeaicentralus"
         },
         "acrResourceGroup": {
-            "value": "rg-aks-sln-virtualconcierge-ai-cluster-centralus"
+            "value": "rg-aks-sln-vc-ai-cluster-centus"
         },
         "isImageCleanerEnabled": {
             "value": true
@@ -131,7 +131,7 @@
             "value": {}
         },
         "workspaceName": {
-            "value": "law-sln-virtualconcierge-ai-cus"
+            "value": "law-sln-vc-ai-cus"
         },
         "tagsForAllResources": {
             "value": {}
