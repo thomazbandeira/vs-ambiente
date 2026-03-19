@@ -1,0 +1,27 @@
+{
+  "trace_id": "d9e1f3a2-7b4c-4f6e-8a2d-1c3b5e7f9a0d",
+  "workflow_status": "COMPLETED",
+  "current_agent": "OrchestratorAgent",
+  "current_step": "done",
+  "steps": [
+    { "step": "create-resource-group",        "status": "completed" },
+    { "step": "deploy-arm-template",           "status": "completed" },
+    { "step": "verify-deployment",             "status": "completed" },
+    { "step": "fix-template-json-errors",      "status": "completed",  "details": "Fixed: $schema(2019-04-01), adminGroupObjectIDs defaultValue([]), kubernetesVersion default(1.34.2), added azureMonitorProfile to main AKS cluster" },
+    { "step": "fix-parameters-json",          "status": "completed",  "details": "Updated issuerURL with actual OIDC endpoint" },
+    { "step": "create-managed-identity",      "status": "completed",  "details": "mi-grafana-dashboard-provisioner created, principalId: 2d6231a5-a5be-47ee-a24c-02e6addd5f96" },
+    { "step": "assign-grafana-admin-role",    "status": "completed",  "details": "Grafana Admin (22926164) assigned to provisioner MI on grafana-vc-ai-cus" },
+    { "step": "deploy-grafana-dashboard",     "status": "completed",  "details": "script-provision-grafana-k8s-pods-dashboard deployed (GrafanaDashboardScript-20260319), uid: aks-k8s-pod-logs-v1" },
+    { "step": "fix-datasource-deprecated-creds",  "status": "completed",  "details": "Removed azureLogAnalyticsSameAs:false + logAnalyticsDefaultWorkspace from datasource jsonData — was triggering deprecated auth path" },
+    { "step": "fix-kql-column-podnamespace",      "status": "completed",  "details": "ContainerLogV2 uses PodNamespace not Namespace — all KQL queries updated. Verified: ['aks-istio-ingress','aks-istio-system'] returned" },
+    { "step": "deploy-dashboard-v7",              "status": "completed",  "details": "v7 deployed via Grafana API: STATUS=success VERSION=7. 12 panels, 5 variables (allValue=All, refresh=1), multi-select via split(csv)" },
+    { "step": "update-template-json-scriptcontent","status": "completed",  "details": "template.json scriptContent replaced with v7 (20609 chars). forceUpdateTag=2026-03-19-v7-podnamespace. JSON VALID." },
+    { "step": "deploy-dashboard-v8",               "status": "completed",  "details": "v8 deployed: queryType fix on all var queries (filters now populate), container multi=true, 6 stat panels with drill-down links. Grafana version=10." },
+    { "step": "update-template-json-v8",           "status": "completed",  "details": "template.json scriptContent v8. JSON VALID." },
+    { "step": "deploy-dashboard-v9",               "status": "completed",  "details": "v9 ROOT CAUSE FIX: azure-monitor-oob uses /resources/loganalytics/v1/workspaces/{GUID}/query for variables. Changed var_q to workspace:GUID. ARM script gets GUID via management API. Verified: namespace=['aks-istio-ingress','aks-istio-system'] pod=[6 pods] container=['discovery','istio-proxy'] loglevel=['error','info','unknown','warning']" },
+    { "step": "update-template-json-v9",           "status": "completed",  "details": "template.json forceUpdateTag=2026-03-19-v9-var-guid-fix. JSON VALID." },
+    { "step": "deploy-dashboard-v10",              "status": "completed",  "details": "v10 ROOT CAUSE: Grafana 11.6.9 azure-monitor-oob does NOT populate variable options from query. FIX: pre-populate options array at deploy time. namespace=2, pod=6, container=2, loglevel=4. ARM script uses Query-LAW+Make-Options PS functions." },
+    { "step": "update-template-json-v10",          "status": "completed",  "details": "template.json forceUpdateTag=2026-03-19-v10-prepopulated-options (26534 chars). JSON VALID." }
+  ],
+  "last_updated": "2026-03-19T07:00:00Z"
+}

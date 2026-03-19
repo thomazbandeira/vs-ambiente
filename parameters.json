@@ -50,7 +50,7 @@
             "value": false
         },
         "enableOmsAgent": {
-            "value": false
+            "value": true
         },
         "isAvailabilityZoneEnabled": {
             "value": true
@@ -122,7 +122,7 @@
             "value": true
         },
         "issuerURL": {
-            "value": ""
+            "value": "https://centralus.oic.prod-aks.azure.com/127152c1-269e-478d-a25a-e5d3a783b386/4fcfa1d3-89ac-4c94-9e5b-f09a5754400e/"
         },
         "enableWorkloadIdentity": {
             "value": true

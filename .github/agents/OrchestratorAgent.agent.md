@@ -4,7 +4,7 @@ argument-hint: "request.type: new-feature | correction | security-scan | refacto
 description: Main orchestrator — coordinates full workflow: detects stack, normalizes request, selects minimal safe agent sequence, and propagates traceability context.
 user-invocable: true
 tools:
-  ['execute', 'read', 'edit', 'search', 'web', 'agent']
+  ['vscode', 'execute', 'read', 'edit', 'search', 'web', 'agent', 'com.microsoft/azure/search', 'todo']
 agents: '*'
 handoffs:
   - label: "▶ SEC4 Full Loop Flow [MANDATORY — new-feature] — via FunctionalArchAgent"
