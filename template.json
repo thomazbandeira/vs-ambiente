@@ -740,6 +740,50 @@
       "metadata": {
         "description": "Name of the Kubernetes Gateway API Gateway resource."
       }
+    },
+    "githubPAT": {
+      "type": "securestring",
+      "metadata": {
+        "description": "GitHub Personal Access Token com escopo 'repo' (repositório) ou 'admin:org' (organização) para registrar os self-hosted runners."
+      }
+    },
+    "githubRunnerOrg": {
+      "type": "string",
+      "metadata": {
+        "description": "Nome da organização ou usuário no GitHub onde os runners serão registrados (ex: thomazbandeira)."
+      }
+    },
+    "githubRunnerRepo": {
+      "type": "string",
+      "defaultValue": "",
+      "metadata": {
+        "description": "Nome do repositório GitHub (opcional). Deixe vazio para runners a nível de organização."
+      }
+    },
+    "githubRunnerNamespace": {
+      "type": "string",
+      "defaultValue": "github-runners",
+      "metadata": {
+        "description": "Namespace do Kubernetes onde os pods runners serão implantados."
+      }
+    },
+    "githubRunnerMinReplicas": {
+      "type": "int",
+      "defaultValue": 1,
+      "minValue": 0,
+      "maxValue": 4,
+      "metadata": {
+        "description": "Número mínimo de pods runner Linux (0-4). Padrão: 1."
+      }
+    },
+    "githubRunnerMaxReplicas": {
+      "type": "int",
+      "defaultValue": 4,
+      "minValue": 1,
+      "maxValue": 4,
+      "metadata": {
+        "description": "Número máximo de pods runner Linux (1-4). Padrão: 4."
+      }
     }
   },
   "resources": [
@@ -3244,6 +3288,152 @@
                   }
                 ],
                 "scriptContent": "set -e\necho \"=== Provision Kubernetes Gateway API ===\"\n\n# Get AKS kubeconfig\naz aks get-credentials \\\n  --resource-group \"$AKS_RG\" \\\n  --name \"$AKS_NAME\" \\\n  --overwrite-existing\necho \"Kubeconfig acquired\"\n\n# Create dedicated namespace\nkubectl create namespace \"$GATEWAY_NS\" --dry-run=client -o yaml | kubectl apply -f -\necho \"Namespace '$GATEWAY_NS' ready\"\n\n# Install Gateway API CRDs if not already present\n# (AKS Istio add-on >= 1.22 may already include them)\nif ! kubectl get crd gateways.gateway.networking.k8s.io > /dev/null 2>&1; then\n  echo \"Installing Gateway API standard CRDs v1.2.0...\"\n  kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.0/standard-install.yaml\n  kubectl wait --for condition=established --timeout=60s \\\n    crd/gateways.gateway.networking.k8s.io \\\n    crd/httproutes.gateway.networking.k8s.io \\\n    crd/gatewayclasses.gateway.networking.k8s.io\n  echo \"Gateway API CRDs installed\"\nelse\n  echo \"Gateway API CRDs already present\"\nfi\n\n# Create GatewayClass backed by Istio\nkubectl apply -f - <<'GCEOF'\napiVersion: gateway.networking.k8s.io/v1\nkind: GatewayClass\nmetadata:\n  name: istio\nspec:\n  controllerName: istio.io/gateway-controller\nGCEOF\necho \"GatewayClass 'istio' ready\"\n\n# Write Gateway manifest to file (allows variable expansion)\ncat > /tmp/gateway.yaml << GWEOF\napiVersion: gateway.networking.k8s.io/v1\nkind: Gateway\nmetadata:\n  name: ${GATEWAY_NAME}\n  namespace: ${GATEWAY_NS}\n  annotations:\n    service.beta.kubernetes.io/azure-pip-name: \"${GATEWAY_PIP_NAME}\"\n    service.beta.kubernetes.io/azure-load-balancer-resource-group: \"${AKS_RG}\"\nspec:\n  gatewayClassName: istio\n  listeners:\n  - name: http\n    port: 80\n    protocol: HTTP\n    allowedRoutes:\n      namespaces:\n        from: All\n  - name: https\n    port: 443\n    protocol: HTTPS\n    tls:\n      mode: Passthrough\n    allowedRoutes:\n      namespaces:\n        from: All\nGWEOF\n\nkubectl apply -f /tmp/gateway.yaml\necho \"Gateway '${GATEWAY_NAME}' applied in namespace '${GATEWAY_NS}'\"\n\n# Wait up to 5 min for external IP assignment\nMAX_WAIT=300; ELAPSED=0\necho \"Waiting for Gateway external IP...\"\nuntil [ \"$(kubectl get gateway ${GATEWAY_NAME} -n ${GATEWAY_NS} \\\n          -o jsonpath='{.status.addresses[0].value}' 2>/dev/null)\" != \"\" ]; do\n  if [ $ELAPSED -ge $MAX_WAIT ]; then\n    echo \"WARN: Timeout — Gateway created, IP will be assigned asynchronously\"\n    break\n  fi\n  sleep 15; ELAPSED=$((ELAPSED + 15))\n  echo \"  ${ELAPSED}s elapsed...\"\ndone\n\nEXTERNAL_IP=$(kubectl get gateway ${GATEWAY_NAME} -n ${GATEWAY_NS} \\\n  -o jsonpath='{.status.addresses[0].value}' 2>/dev/null || echo \"pending\")\n\necho \"=== Gateway external IP : ${EXTERNAL_IP} ===\"\necho \"=== DNS FQDN            : ${GATEWAY_DNS_LABEL}.centralus.cloudapp.azure.com ===\"\necho \"=== Attach HTTPRoutes   : parentRefs[name=${GATEWAY_NAME}, namespace=${GATEWAY_NS}] ===\"\necho \"STATUS=success\"\n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2022-09-01",
+      "name": "ProvisionGitHubSelfHostedRunner",
+      "dependsOn": [
+        "Microsoft.Resources/deployments/ProvisionKubernetesGatewayAPI",
+        "[concat('Microsoft.ContainerService/managedClusters/', parameters('resourceName'))]"
+      ],
+      "properties": {
+        "mode": "Incremental",
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "parameters": {
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "aksRg": {
+            "value": "[resourceGroup().name]"
+          },
+          "aksName": {
+            "value": "[parameters('resourceName')]"
+          },
+          "githubPAT": {
+            "value": "[parameters('githubPAT')]"
+          },
+          "githubOrg": {
+            "value": "[parameters('githubRunnerOrg')]"
+          },
+          "githubRepo": {
+            "value": "[parameters('githubRunnerRepo')]"
+          },
+          "runnerNamespace": {
+            "value": "[parameters('githubRunnerNamespace')]"
+          },
+          "minReplicas": {
+            "value": "[parameters('githubRunnerMinReplicas')]"
+          },
+          "maxReplicas": {
+            "value": "[parameters('githubRunnerMaxReplicas')]"
+          },
+          "guidValue": {
+            "value": "[parameters('guidValue')]"
+          },
+          "aksIdentityId": {
+            "value": "[reference(resourceId('Microsoft.ContainerService/managedClusters', parameters('resourceName')), '2025-05-01').identityProfile.kubeletidentity.resourceId]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "parameters": {
+            "location": {
+              "type": "string"
+            },
+            "aksRg": {
+              "type": "string"
+            },
+            "aksName": {
+              "type": "string"
+            },
+            "githubPAT": {
+              "type": "securestring"
+            },
+            "githubOrg": {
+              "type": "string"
+            },
+            "githubRepo": {
+              "type": "string"
+            },
+            "runnerNamespace": {
+              "type": "string"
+            },
+            "minReplicas": {
+              "type": "int"
+            },
+            "maxReplicas": {
+              "type": "int"
+            },
+            "guidValue": {
+              "type": "string"
+            },
+            "aksIdentityId": {
+              "type": "string"
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Resources/deploymentScripts",
+              "apiVersion": "2023-08-01",
+              "name": "script-github-selfhosted-runner",
+              "location": "[parameters('location')]",
+              "kind": "AzureCLI",
+              "identity": {
+                "type": "UserAssigned",
+                "userAssignedIdentities": {
+                  "[parameters('aksIdentityId')]": {}
+                }
+              },
+              "properties": {
+                "azCliVersion": "2.65.0",
+                "retentionInterval": "PT1H",
+                "timeout": "PT30M",
+                "cleanupPreference": "OnSuccess",
+                "forceUpdateTag": "[parameters('guidValue')]",
+                "environmentVariables": [
+                  {
+                    "name": "AKS_RG",
+                    "value": "[parameters('aksRg')]"
+                  },
+                  {
+                    "name": "AKS_NAME",
+                    "value": "[parameters('aksName')]"
+                  },
+                  {
+                    "name": "GITHUB_ORG",
+                    "value": "[parameters('githubOrg')]"
+                  },
+                  {
+                    "name": "GITHUB_REPO",
+                    "value": "[parameters('githubRepo')]"
+                  },
+                  {
+                    "name": "GITHUB_PAT",
+                    "secureValue": "[parameters('githubPAT')]"
+                  },
+                  {
+                    "name": "RUNNER_NS",
+                    "value": "[parameters('runnerNamespace')]"
+                  },
+                  {
+                    "name": "MIN_REPLICAS",
+                    "value": "[string(parameters('minReplicas'))]"
+                  },
+                  {
+                    "name": "MAX_REPLICAS",
+                    "value": "[string(parameters('maxReplicas'))]"
+                  }
+                ],
+                "scriptContent": "set -e\necho \"=== Provision GitHub Self-Hosted Runner (ARC v2) ===\"\n\n# Install Helm if missing\nif ! command -v helm > /dev/null 2>&1; then\n  echo \"Installing Helm...\"\n  curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash\nfi\necho \"Helm: $(helm version --short)\"\n\n# Get AKS kubeconfig\naz aks get-credentials \\\n  --resource-group \"$AKS_RG\" \\\n  --name \"$AKS_NAME\" \\\n  --overwrite-existing\necho \"Kubeconfig acquired\"\n\n# Create namespaces\nkubectl create namespace arc-systems --dry-run=client -o yaml | kubectl apply -f -\nkubectl create namespace \"$RUNNER_NS\" --dry-run=client -o yaml | kubectl apply -f -\necho \"Namespaces arc-systems and $RUNNER_NS ready\"\n\n# Install / upgrade ARC controller (Actions Runner Controller v2 - scale-set mode)\nhelm upgrade --install arc \\\n  --namespace arc-systems \\\n  oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller \\\n  --wait --timeout 5m\necho \"ARC controller installed/upgraded\"\n\n# Build GitHub config URL\nif [ -n \"$GITHUB_REPO\" ]; then\n  GITHUB_CONFIG_URL=\"https://github.com/${GITHUB_ORG}/${GITHUB_REPO}\"\n  echo \"Runner scope: repository ${GITHUB_ORG}/${GITHUB_REPO}\"\nelse\n  GITHUB_CONFIG_URL=\"https://github.com/${GITHUB_ORG}\"\n  echo \"Runner scope: organization ${GITHUB_ORG}\"\nfi\n\n# Install / upgrade runner scale set (name = github-selfhosted-linux)\nhelm upgrade --install github-selfhosted-linux \\\n  --namespace \"$RUNNER_NS\" \\\n  oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set \\\n  --set githubConfigUrl=\"$GITHUB_CONFIG_URL\" \\\n  --set githubConfigSecret.github_token=\"$GITHUB_PAT\" \\\n  --set minRunners=\"$MIN_REPLICAS\" \\\n  --set maxRunners=\"$MAX_REPLICAS\" \\\n  --set containerMode.type=dind \\\n  --set 'template.spec.nodeSelector.kubernetes\\.io/os=linux' \\\n  --set controllerServiceAccount.namespace=arc-systems \\\n  --set controllerServiceAccount.name=arc-gha-runner-scale-set-controller \\\n  --wait --timeout 10m\necho \"Runner scale set 'github-selfhosted-linux' installed/upgraded\"\n\necho \"\"\necho \"=== Runner pods in namespace $RUNNER_NS ===\"\nkubectl get pods -n \"$RUNNER_NS\" 2>/dev/null || echo \"No pods yet (auto-scale from $MIN_REPLICAS)\"\necho \"\"\necho \"=== How to use in GitHub Actions ===\"\necho \"  runs-on: github-selfhosted-linux\"\necho \"\"\necho \"STATUS=success\"\n"
               }
             }
           ]

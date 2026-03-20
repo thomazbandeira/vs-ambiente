@@ -153,6 +153,24 @@
     },
     "gatewayName": {
       "value": "aks-main-gateway"
+    },
+    "githubPAT": {
+      "value": "REPLACE_WITH_GITHUB_PAT"
+    },
+    "githubRunnerOrg": {
+      "value": "thomazbandeira"
+    },
+    "githubRunnerRepo": {
+      "value": ""
+    },
+    "githubRunnerNamespace": {
+      "value": "github-runners"
+    },
+    "githubRunnerMinReplicas": {
+      "value": 1
+    },
+    "githubRunnerMaxReplicas": {
+      "value": 6
     }
   }
 }
